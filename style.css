@@ -1,0 +1,101 @@
+/* Paleta de colores: Rosas, rojos y blancos */
+:root {
+    --pink-color: #ff69b4; /* Rosa Brillante */
+    --dark-pink-color: #c71585; /* Rosa Oscuro/Fuerte */
+    --light-pink-color: #fff0f5; /* Rosa Claro/Blanco */
+    --white-color: #ffffff;
+}
+
+/* Estilo para la sección de cabecera */
+.hero-section {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); /* Degradado suave */
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden; /* Oculta los corazones que se salen de la vista */
+}
+
+/* Estilo para el botón especial */
+.btn-custom {
+    background-color: var(--dark-pink-color);
+    border-color: var(--dark-pink-color);
+    color: var(--white-color);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.btn-custom:hover {
+    background-color: var(--pink-color);
+    border-color: var(--pink-color);
+    transform: scale(1.05); /* Efecto de "levantar" al pasar el ratón */
+}
+
+/* Estilo para la tarjeta del mensaje secreto */
+.custom-card {
+    border: 3px solid var(--pink-color);
+    border-radius: 20px;
+    background-color: var(--light-pink-color);
+}
+
+.text-pink {
+    color: var(--pink-color) !important;
+}
+.text-dark-pink {
+    color: var(--dark-pink-color) !important;
+}
+.bg-light-pink {
+    background-color: var(--light-pink-color);
+}
+
+/* Animación para el título principal */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+}
+
+#titulo-animado {
+    animation: shake 2s infinite alternate; /* Aplica la animación */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* Sombra para resaltar */
+}
+
+/* Efecto hover en las tarjetas de "Cosas que Amo" */
+.hover-lift {
+    transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-10px); /* Sube un poco la tarjeta */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* --- Animación de Corazones Flotantes (¡Muchas cosas y animaciones!) --- */
+
+.heart-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Permite hacer clic a través de ellos */
+}
+
+.heart {
+    position: absolute;
+    color: var(--white-color); /* Color blanco para los corazones */
+    font-size: 20px; /* Tamaño base */
+    opacity: 0; /* Oculto al inicio */
+    animation: floatUp 15s infinite ease-in;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-100px) scale(1.5);
+        opacity: 0;
+    }
+}
